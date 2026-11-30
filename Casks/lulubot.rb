@@ -19,16 +19,23 @@ cask "lulubot" do
   end
 
   # The app only hides to the menu bar on a normal quit, so stop its herdr-core and terminate it explicitly.
-  uninstall script: {
+  # Homebrew skips :signal on upgrade/reinstall unless on_upgrade lists it; without it the old build keeps running.
+  uninstall signal:     [["TERM", "com.maskzh.LuluBot"]],
+            script:     {
               executable:   "/usr/bin/env",
-              args:         ["HC_SESSION=lulubot", "#{appdir}/LuluBot.app/Contents/Helpers/Herdr Core.app/Contents/MacOS/herdr-core", "server", "stop"],
+              args:         [
+                "HC_SESSION=lulubot",
+                "#{appdir}/LuluBot.app/Contents/Helpers/Herdr Core.app/Contents/MacOS/herdr-core",
+                "server",
+                "stop",
+              ],
               must_succeed: false,
             },
-            signal: [["TERM", "com.maskzh.LuluBot"]]
+            on_upgrade: :signal
 
   zap trash: [
-    "~/.lulubot",
     "~/.local/state/herdr-core/lulubot",
+    "~/.lulubot",
     "~/Library/Preferences/com.maskzh.LuluBot.plist",
   ]
 
