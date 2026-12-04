@@ -1,6 +1,6 @@
 cask "lulubot" do
-  version "0.5.8"
-  sha256 "b3543a765f909aed7735f562e4b19210021097d4fb9364772ee9e6e560ba737d"
+  version "0.6.0"
+  sha256 "55e1827e2f6593632b1c2ce53fc561e09cc3407c56f91d9accec5b5703bbc607"
 
   url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-v#{version}/LuluBot.zip"
   name "LuluBot"
