@@ -1,10 +1,10 @@
 cask "lulubot" do
-  version "0.7.0"
-  sha256 "55ad9015021fafad21fac48d762133949b6cbf1e3ed3e77c1efe1aacefe813d0"
+  version "0.8.0"
+  sha256 "0a3a750a4b33c0593d902fdc365676a31927bd7c53dffa0bfa1d23c7a97a4dbf"
 
   url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-v#{version}/LuluBot.zip"
   name "LuluBot"
-  name "鹿鹿"
+  name "Lulu Bot"
   desc "Menu bar hub that runs coding agents as personal bots"
   homepage "https://github.com/maskzh/homebrew-tap"
 
