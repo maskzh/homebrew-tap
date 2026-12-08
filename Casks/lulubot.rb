@@ -1,6 +1,6 @@
 cask "lulubot" do
-  version "0.10.12"
-  sha256 "d657434dcf94d74b6d3b2475ddeb982ed01ed7e2b95806ae0cc0bbf1c726a4e8"
+  version "0.10.13"
+  sha256 "3a5614a5548627d42890b6bdb7d28414672be1b858510ef48f547597ebf82e8c"
 
   url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-v#{version}/LuluBot.zip"
   name "LuluBot"
@@ -18,19 +18,11 @@ cask "lulubot" do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/LuluBot.app"]
   end
 
-  # The app only hides to the menu bar on a normal quit, so stop its herdr-core and terminate it explicitly.
-  # Homebrew skips :signal on upgrade/reinstall unless on_upgrade lists it; without it the old build keeps running.
-  uninstall signal:     [["TERM", "com.maskzh.LuluBot"]],
-            script:     {
-              executable:   "/usr/bin/env",
-              args:         [
-                "HC_SESSION=lulubot",
-                "#{appdir}/LuluBot.app/Contents/Helpers/Herdr Core.app/Contents/MacOS/herdr-core",
-                "server",
-                "stop",
-              ],
-              must_succeed: false,
-            },
+  # Quit gracefully on upgrade so Homebrew reopens the app automatically afterward;
+  # keep TERM as a fallback if Automation permission blocks AppleEvent quit.
+  # Do not stop herdr-core here so running agent sessions survive upgrades.
+  uninstall quit:       "com.maskzh.LuluBot",
+            signal:     [["TERM", "com.maskzh.LuluBot"]],
             on_upgrade: :signal
 
   zap trash: [
