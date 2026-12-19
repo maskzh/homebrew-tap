@@ -1,4 +1,4 @@
-class Lulubotserver < Formula
+class LulubotServer < Formula
   desc "Headless backend, CLI and MCP for Lulu Bot"
   homepage "https://github.com/maskzh/homebrew-tap"
   version "0.1.0"
