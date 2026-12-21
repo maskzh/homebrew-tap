@@ -1,24 +1,24 @@
 class LulubotServer < Formula
   desc "Headless backend, CLI and MCP for Lulu Bot"
   homepage "https://github.com/maskzh/homebrew-tap"
-  version "0.1.0"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-server-v0.1.0/lulubot-#{version}-darwin-arm64.tar.gz"
-      sha256 "f77784152033418551e4ace363c5ab00382fd208e28ef52c0adc50f3e05e8cfc"
+      url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-server-v0.2.0/lulubot-#{version}-darwin-arm64.tar.gz"
+      sha256 "4d5f1e6a86af5a4be59b00b19c9b248d11a9824cf1dd302914e5fea27d0105d5"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-server-v0.1.0/lulubot-#{version}-linux-amd64.tar.gz"
-      sha256 "251eb60832f84a6fc9a08b1420a6297242cbe610fb3694efa73d802f447ff4ff"
+      url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-server-v0.2.0/lulubot-#{version}-linux-amd64.tar.gz"
+      sha256 "dc265f4f407409fcd9dce7e2a6bb8c109c744e50a772bc76952659911b194978"
     end
     on_arm do
-      url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-server-v0.1.0/lulubot-#{version}-linux-arm64.tar.gz"
-      sha256 "ddcb8bdbce17b0ea10f27eb450f1facf2259c6a8eda9b5852c807662fc0cee05"
+      url "https://github.com/maskzh/homebrew-tap/releases/download/lulubot-server-v0.2.0/lulubot-#{version}-linux-arm64.tar.gz"
+      sha256 "bc0d566dc2a06dbba69744c5ce105af10b059a68b91e7500d23ea9a228e386ee"
     end
   end
 
